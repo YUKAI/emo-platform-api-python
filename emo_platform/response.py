@@ -6,6 +6,8 @@ from pydantic import BaseModel
 
 class PrintModel(BaseModel):
     def __str__(self):
+        if hasattr(self, "model_dump"):
+            return pprint.pformat(self.model_dump())
         return pprint.pformat(self.dict())
 
 
