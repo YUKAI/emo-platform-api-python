@@ -214,8 +214,10 @@ class Client:
     @contextmanager
     def _add_apikey2header(self, api_key: str):
         self._headers["X-Channel-User"] = api_key
-        yield
-        self._headers.pop("X-Channel-User")
+        try:
+            yield
+        finally:
+            self._headers.pop("X-Channel-User")
 
     def _update_tokens(self) -> None:
         """トークンの更新と保存
